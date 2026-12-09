@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#14110f" />
+  <meta
+    name="description"
+    content="Tacos & Crousty — Simulation culinaire 3D 100 % diégétique dans un fast-food français, optimisée pour iPhone 16e et navigateur."
+  />
+  <title>Tacos &amp; Crousty — Simulateur Fast-Food 3D</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b82914'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%8C%AE%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Cuisine 3D Tacos et Crousty"></canvas>
+  <div id="reticle" aria-hidden="true"></div>
+  <div id="touch-joystick" aria-hidden="true">
+    <div id="touch-knob"></div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

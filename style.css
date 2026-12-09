@@ -1,0 +1,113 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  background-color: #120f0d;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  touch-action: none;
+  outline: none;
+  cursor: crosshair;
+}
+
+/* Minuscule point central (réticule diégétique) */
+#reticle {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
+  background: rgba(255, 252, 245, 0.72);
+  box-shadow: 0 0 0 1.5px rgba(15, 12, 10, 0.55);
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease,
+    opacity 120ms ease;
+}
+
+#reticle.is-hover {
+  transform: translate(-50%, -50%) scale(1.45);
+  background: #ffbe3b;
+  box-shadow:
+    0 0 0 1.5px rgba(15, 12, 10, 0.7),
+    0 0 10px rgba(255, 190, 59, 0.65);
+}
+
+#reticle.is-action {
+  transform: translate(-50%, -50%) scale(1.6);
+  background: #3ee89e;
+  box-shadow:
+    0 0 0 1.5px rgba(10, 20, 15, 0.75),
+    0 0 12px rgba(62, 232, 158, 0.75);
+}
+
+#reticle.is-warn {
+  transform: translate(-50%, -50%) scale(1.4);
+  background: #ff595e;
+  box-shadow:
+    0 0 0 1.5px rgba(25, 8, 8, 0.75),
+    0 0 10px rgba(255, 89, 94, 0.7);
+}
+
+/* Indicateur tactile éphémère du joystick gauche (invisible hors toucher) */
+#touch-joystick {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 92px;
+  height: 92px;
+  margin-left: -46px;
+  margin-top: -46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+  z-index: 9;
+}
+
+#touch-joystick.active {
+  opacity: 1;
+}
+
+#touch-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  background: rgba(255, 248, 235, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transform: translate3d(0, 0, 0);
+}
